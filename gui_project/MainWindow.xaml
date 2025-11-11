@@ -1,0 +1,60 @@
+﻿<Window x:Class="gui_project.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:gui_project.ViewModels"
+        mc:Ignorable="d"
+        Title="Betriebsverwaltung"
+        Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- ViewModel als DataContext setzen -->
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Padding="10"
+                BorderThickness="0,0,1,0"
+                BorderBrush="Gray">
+            <StackPanel>
+                <TextBlock Text="Menü"
+                           FontWeight="Bold"
+                           FontSize="18"
+                           Margin="0 0 0 15" />
+
+                <Button Content="Startseite"
+                        Margin="0 0 0 5"
+                        Padding="5"
+                        Command="{Binding ShowHomeCommand}" />
+
+                <Button Content="Betrieb anlegen"
+                        Margin="0 0 0 5"
+                        Padding="5"
+                        Command="{Binding ShowBetriebAnlegenCommand}" />
+
+                <Button Content="Betrieb anzeigen"
+                        Margin="0 0 0 5"
+                        Padding="5"
+                        Command="{Binding ShowBetriebAnzeigenCommand}" />
+
+                <Button Content="Debug Betriebe"
+                        Padding="5"
+                        Command="{Binding DebugBetriebeCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Hauptbereich -->
+        <Border Grid.Column="1" Padding="10">
+            <ContentControl Content="{Binding CurrentView}" />
+        </Border>
+    </Grid>
+</Window>
