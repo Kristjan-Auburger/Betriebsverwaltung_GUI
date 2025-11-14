@@ -4,20 +4,41 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:gui_project.ViewModels"
+        xmlns:views="clr-namespace:gui_project.Views"
         mc:Ignorable="d"
         Title="Betriebsverwaltung"
         Height="600" Width="1000"
         WindowStartupLocation="CenterScreen">
 
-    <!-- ViewModel als DataContext setzen -->
+    <!-- MainViewModel als DataContext -->
     <Window.DataContext>
         <vm:MainViewModel />
     </Window.DataContext>
 
+    <!-- Zuordnung: Welches ViewModel -> welche View -->
+    <Window.Resources>
+        <!-- Startseite / Home -->
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView />
+        </DataTemplate>
+
+        <!-- Betrieb anlegen -->
+        <DataTemplate DataType="{x:Type vm:BetriebAnlegenViewModel}">
+            <views:BetriebAnlegenView />
+        </DataTemplate>
+
+        <!-- Betrieb anzeigen -->
+        <DataTemplate DataType="{x:Type vm:BetriebAnzeigenViewModel}">
+            <views:BetriebAnzeigenView />
+        </DataTemplate>
+    </Window.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="220" />
+            <!-- Sidebar -->
             <ColumnDefinition Width="*" />
+            <!-- Hauptbereich -->
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar -->
@@ -46,16 +67,13 @@
                         Padding="5"
                         Command="{Binding ShowBetriebAnzeigenCommand}" />
 
-
                 <Button Content="Debug Betriebe"
                         Padding="5"
                         Command="{Binding DebugBetriebeCommand}" />
-
-
             </StackPanel>
         </Border>
 
-        <!-- Hauptbereich -->
+        <!-- Hauptbereich: zeigt immer das aktuell gesetzte ViewModel an -->
         <Border Grid.Column="1" Padding="10">
             <ContentControl Content="{Binding CurrentView}" />
         </Border>
