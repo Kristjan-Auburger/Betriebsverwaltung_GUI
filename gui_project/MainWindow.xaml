@@ -46,9 +46,12 @@
                         Padding="5"
                         Command="{Binding ShowBetriebAnzeigenCommand}" />
 
+
                 <Button Content="Debug Betriebe"
                         Padding="5"
                         Command="{Binding DebugBetriebeCommand}" />
+
+
             </StackPanel>
         </Border>
 

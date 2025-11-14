@@ -32,12 +32,14 @@ namespace gui_project.ViewModels
 
 
 
+
         public MainViewModel()
         {
             ShowHomeCommand = new RelayCommand(_ => CurrentView = new HomeView());
             ShowBetriebAnlegenCommand = new RelayCommand(_ => CurrentView = new BetriebAnlegenView());
             ShowBetriebAnzeigenCommand = new RelayCommand(_ => CurrentView = new BetriebAnzeigenView()); // NEU
             DebugBetriebeCommand = new RelayCommand(_ => ZeigeDebugBetriebe());
+
 
             CurrentView = new HomeView();
         }

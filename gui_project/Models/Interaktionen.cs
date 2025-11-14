@@ -8,7 +8,6 @@ namespace gui_project.Models
         public string Status { get; set; }
         public string Kommentar { get; set; }
 
-        // später: Verknüpfung zum Betrieb (z.B. BetriebId oder Firmenname)
-        public string BetriebName { get; set; }
+        public Betrieb Betrieb { get; set; }
     }
 }
